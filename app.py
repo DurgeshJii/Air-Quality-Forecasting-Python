@@ -28,23 +28,34 @@ def load_data(file):
         raise ValueError("No valid rows remain after parsing the required columns.")
     return data
 
+
+
+DATA_URL = "https://raw.githubusercontent.com/DurgeshJii/Air-Quality-Forecasting-Python/main/Air_Quality_Data.csv"
+
 with st.sidebar:
     st.header("Data")
     uploaded_file = st.file_uploader(
-        "Upload your Air_Quality_Data.csv",
+        "Upload another CSV (optional)",
         type=["csv"],
-        help="The CSV must contain: ds, rh, yhat, yhat_lower, yhat_upper.",
     )
+
     st.info(
         "Required columns: ds (date/time), rh (actual relative humidity), "
         "yhat (forecast), yhat_lower and yhat_upper (forecast interval)."
     )
 
-if uploaded_file is None:
-    st.warning("Upload your Air_Quality_Data.csv file in the sidebar to view the dashboard.")
-    st.subheader("Expected CSV structure")
-    st.code("ds,rh,yhat,yhat_lower,yhat_upper\n2026-01-01 00:00:00,65,66,60,72")
+try:
+    if uploaded_file is not None:
+        df = load_data(uploaded_file)
+        st.success("Custom dataset uploaded successfully!")
+    else:
+        df = load_data(DATA_URL)
+        st.success("Dataset loaded automatically from GitHub!")
+
+except Exception as exc:
+    st.error(f"Could not load the dataset: {exc}")
     st.stop()
+
 
 try:
     df = load_data(uploaded_file)

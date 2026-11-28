@@ -1,65 +1,81 @@
-# 🌫️ Air Quality Forecasting & Analysis Using Python
+# 🌫️ Air Quality Analysis & Forecasting Dashboard
+
+An interactive data analysis and forecasting visualization project built using Python, Pandas, Plotly, and Streamlit.
+
+Explore air-quality time-series data, analyze Relative Humidity (RH), visualize forecast trends, compare actual and forecast values, and examine prediction uncertainty through an interactive dashboard.
+
+## 🚀 Live Dashboard
+
+**[Open Air Quality Forecast Dashboard](https://air-quality-forecasting-durgesh.streamlit.app/)**
 
 ## 📌 Project Overview
 
-This project focuses on time-series analysis and forecasting of air-quality data using Python.
+This project focuses on time-series analysis and Relative Humidity forecasting using environmental and air-quality data.
 
-The dataset contains 9,357 observations covering multiple environmental and air-quality variables, including temperature, relative humidity and pollutant sensor measurements.
+The project includes a Jupyter Notebook for analysis and forecast visualization, along with an interactive Streamlit dashboard for exploring the supplied forecast results.
 
-The main forecasting target analyzed in this project is Relative Humidity (RH).
+The dashboard automatically fetches the default CSV dataset from GitHub. Users can also upload their own compatible CSV file.
 
-The project focuses on:
+## 🎯 Project Objectives
 
-- Time-series visualization
-- Forecast analysis
-- Actual vs forecast comparison
-- Forecast uncertainty
-- Data-quality validation
-- Forecast evaluation
+- Analyze air-quality time-series data.
+- Explore Relative Humidity (RH) observations.
+- Visualize forecast values over time.
+- Compare actual RH with forecasted RH.
+- Understand forecast uncertainty intervals.
+- Calculate key statistical indicators.
+- Build and deploy an interactive dashboard.
 
----
+## 📂 Dataset Information
 
-## 🎯 Objectives
+The original dataset contains 9,357 observations and 17 columns.
 
-The project aims to:
-
-1. Analyze air-quality time-series data.
-2. Visualize forecast values over time.
-3. Compare actual Relative Humidity with forecasted values.
-4. Visualize forecast uncertainty intervals.
-5. Calculate key forecast statistics.
-6. Identify data-quality issues.
-7. Evaluate forecast performance.
-
----
-
-## 📂 Dataset
-
-The dataset contains:
-
-- 9,357 observations
-- 17 columns
-
-Important variables include:
+Important variables:
 
 | Column | Description |
 |---|---|
-| ds | Date and Time |
-| CO(GT) | Carbon Monoxide measurement |
-| PT08.S1(CO) | CO sensor measurement |
-| NMHC(GT) | NMHC measurement |
-| C6H6(GT) | C6H6 measurement |
-| NOx(GT) | NOx measurement |
-| NO2(GT) | NO2 measurement |
-| PT08.S5(O3) | O3 sensor measurement |
-| t | Temperature |
-| rh | Actual Relative Humidity |
-| ah | Absolute Humidity |
-| yhat | Forecasted value |
-| yhat_lower | Lower forecast bound |
-| yhat_upper | Upper forecast bound |
+| `ds` | Date and time |
+| `rh` | Actual Relative Humidity |
+| `yhat` | Forecast value |
+| `yhat_lower` | Lower forecast bound |
+| `yhat_upper` | Upper forecast bound |
+| `t` | Temperature |
+| `ah` | Absolute Humidity |
+| `CO(GT)` | Carbon Monoxide measurement |
+| `NOx(GT)` | Nitrogen Oxides measurement |
+| `NO2(GT)` | Nitrogen Dioxide measurement |
 
----
+**Dashboard requirement:** The dashboard uses five columns: `ds`, `rh`, `yhat`, `yhat_lower`, and `yhat_upper`.
+
+## ✨ Dashboard Features
+
+- **Automatic Data Loading:** Fetches the default CSV directly from GitHub.
+- **Custom CSV Upload:** Supports uploading another compatible dataset.
+- **KPI Cards:** Displays average actual RH, average forecast, maximum upper bound, and minimum lower bound.
+- **Forecast Trend:** Interactive time-series forecast visualization.
+- **Uncertainty Interval:** Displays lower and upper forecast bounds.
+- **Actual vs Forecast:** Compares observed RH with forecast values.
+- **Date Range Filter:** Explore selected time periods.
+- **Data Table:** View filtered dataset records.
+- **CSV Download:** Download filtered data.
+
+## 📊 Project Visualizations
+
+### 1. Forecast Over Time
+
+![Forecast Line Chart](forecast_line_chart.png)
+
+### 2. Forecast Uncertainty Interval
+
+![Forecast Uncertainty Chart](uncertainty_area_chart.png)
+
+### 3. Actual RH vs Forecast
+
+![Actual RH vs Forecast](rh_vs_yhat_comparison_chart.png)
+
+### 4. Key Metrics
+
+![Key Metrics Dashboard](key_metrics_cards.png)
 
 ## 🛠️ Technologies Used
 
@@ -69,84 +85,57 @@ Important variables include:
 - Matplotlib
 - Seaborn
 - Plotly
+- Streamlit
 - Jupyter Notebook
+- Git and GitHub
 
----
+## ⚙️ Run the Project Locally
 
-## 🔄 Workflow
+### 1. Clone the repository
 
-### 1. Load Data
+```bash
+git clone https://github.com/DurgeshJii/Air-Quality-Forecasting-Python.git
+```
 
-The dataset is loaded using Pandas.
+### 2. Open the project folder
 
-### 2. Date-Time Processing
+```bash
+cd Air-Quality-Forecasting-Python
+```
 
-The `ds` column is converted to datetime format.
+### 3. Create a virtual environment
 
-### 3. Forecast Visualization
+```bash
+python -m venv venv
+```
 
-The `yhat` values are plotted against time.
+### 4. Activate the environment
 
-### 4. Uncertainty Visualization
+**Windows PowerShell:**
 
-The forecast is displayed together with:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-- Lower bound
-- Central forecast
-- Upper bound
+### 5. Install dependencies
 
-### 5. Actual vs Forecast
+```bash
+pip install -r requirements.txt
+```
 
-Actual RH (`rh`) is compared with forecasted RH (`yhat`).
+### 6. Run the Streamlit dashboard
 
-### 6. Key Metrics
+```bash
+streamlit run app.py
+```
 
-The project calculates:
+The dashboard will open in your browser, usually at:
 
-- Average RH
-- Average forecast
-- Maximum upper forecast bound
-- Minimum lower forecast bound
-
----
-
-## 📊 Key Visualizations
-
-### 1. Forecast Over Time
-
-Displays the forecast value (`yhat`) against the timestamp.
-
-### 2. Forecast with Uncertainty Range
-
-Shows the central forecast together with the lower and upper forecast bounds.
-
-### 3. Actual RH vs Forecasted RH
-
-Compares actual Relative Humidity with forecasted values.
-
-### 4. Key Metrics Dashboard
-
-Displays summary forecast statistics in metric cards.
-
----
-
-## 🔎 Key Findings
-
-The forecast shows a clear temporal pattern across the observation period.
-
-The forecast captures the broad trend in Relative Humidity, while actual measurements contain more short-term variation.
-
-The original dataset also contains invalid `-200` placeholder values.
-
-There are 366 such values in the RH column.
-
-Therefore, data cleaning is essential before calculating meaningful statistics.
-
----
+`http://localhost:8501`
 
 ## 📈 Forecast Evaluation
 
-After excluding RH values equal to `-200`:
+The existing project analysis reports the following evaluation results after excluding invalid RH placeholder values:
 
 | Metric | Value |
 |---|---:|
@@ -157,57 +146,35 @@ After excluding RH values equal to `-200`:
 | Interval Coverage | 81.95% |
 | Average Interval Width | 30.97 |
 
-These metrics provide a more objective evaluation of forecast performance.
-
----
+These are results reported by the project analysis, not metrics calculated dynamically by the Streamlit dashboard.
 
 ## ⚠️ Data Quality Note
 
-The value `-200` appears as a placeholder for missing/invalid sensor readings.
+The original dataset contains `-200` placeholder values representing missing or invalid sensor readings.
 
-It should not be treated as a real Relative Humidity value.
+These values should not be interpreted as real measurements. Data cleaning is important before performing statistical analysis or evaluating forecast performance.
 
-Therefore, forecast evaluation should be performed after filtering or imputing these invalid observations.
+## 🔍 Important Project Note
 
----
+The Streamlit dashboard visualizes forecast values and prediction intervals already supplied in the CSV dataset. It does not independently train or execute a forecasting model.
 
-## 💡 Key Learning Outcomes
+## 🔮 Future Improvements
 
-This project strengthened my understanding of:
-
-- Time-series data processing
-- Datetime handling
-- Forecast visualization
-- Prediction intervals
-- Data-quality validation
-- Forecast evaluation
-- Interactive visualization
-- Python data analysis
-
----
-
-## 🚀 Future Improvements
-
-Potential improvements include:
-
-- Train and document the forecasting model explicitly
-- Add train/test time-series splitting
-- Compare multiple forecasting models
-- Add MAE, RMSE and MAPE directly to the notebook
-- Perform residual analysis
-- Analyze seasonality
-- Handle all `-200` sensor placeholders systematically
-- Add pollutant forecasting
-- Build a Streamlit dashboard
-- Deploy an interactive forecasting application
-
----
+- Train and integrate a forecasting model.
+- Add dynamic prediction for new observations.
+- Compare multiple forecasting algorithms.
+- Add residual analysis and additional evaluation metrics.
+- Explore seasonal patterns.
+- Extend forecasting to pollutant measurements.
 
 ## 👨‍💻 Author
 
-Durgesh Yadav
+**Durgesh Yadav**
 
 Aspiring Data Analyst / Data Scientist
 
-Skills:
-Python | SQL | Power BI | Excel | Statistics | Machine Learning | Data Visualization
+Skills: Python | SQL | Power BI | Excel | Statistics | Machine Learning | Data Visualization
+
+---
+
+If you find this project useful, feel free to ⭐ star the repository!
